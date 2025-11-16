@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Γράμμα στον Άι Βασίλη</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Pacifico', cursive;
+  overflow: hidden;
+  height: 100vh;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 1s;
+  position: relative;
+}
+
+/* Σκηνές */
+.scene {
+  display: none;
+  max-width: 800px;
+  width: 90%;
+  padding: 40px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.scene.active {
+  display: block;
+  opacity: 1;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 8px #000;
+}
+
+p {
+  font-size: 1.3rem;
+  line-height: 1.6rem;
+  margin-bottom: 25px;
+  text-shadow: 1px 1px 6px #000;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background-color: #ff6f61;
+  color: #fff;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+
+button:hover:not(:disabled) {
+  background-color: #ff4b3e;
+  transform: scale(1.05);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Χιονονιφάδες */
+.snowflake {
+  position: fixed;
+  top: -10px;
+  color: #fff;
+  user-select: none;
+  z-index: 9999;
+  font-size: 1.5rem;
+  pointer-events: none;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Χριστουγεννιάτικα themes */
+body.scene0 { background: linear-gradient(to bottom, #87cefa, #1e90ff); }
+body.scene1 { background: linear-gradient(to bottom, #ff9f80, #ff5c00); }
+body.scene2 { background: linear-gradient(to bottom, #98fb98, #2e8b57); }
+body.scene3 { background: linear-gradient(to bottom, #f4a460, #d2691e); }
+body.scene4 { background: linear-gradient(to bottom, #dda0dd, #800080); }
+body.scene5 { background: linear-gradient(to bottom, #ff1493, #ff69b4); }
+body.scene6 { background: linear-gradient(to bottom, #87ceeb, #4682b4); }
+body.scene7 { background: linear-gradient(to bottom, #fffacd, #ffd700); }
+
+/* Animation Άι Βασίλης */
+.santa {
+  position: absolute;
+  top: 10%;
+  left: -100px;
+  font-size: 3rem;
+  animation: fly 8s linear infinite;
+}
+@keyframes fly {
+  0% { left: -100px; }
+  100% { left: 110%; }
+}
+
+/* Animation Switch Lite */
+.switch {
+  width: 150px;
+  margin: 0 auto;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* Logos για Scene5 */
+.logo {
+  width: 80px;
+  margin: 0 10px;
+  display: inline-block;
+  opacity: 0;
+  animation: slideIn 1s forwards;
+}
+@keyframes slideIn {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Sparkle/Glitter */
+.glitter {
+  display: inline-block;
+  animation: sparkle 1.5s infinite;
+}
+@keyframes sparkle {
+  0%, 100% { text-shadow: 0 0 5px #fff; }
+  50% { text-shadow: 0 0 20px #fff, 0 0 30px #ff0, 0 0 40px #f0f; }
+}
+</style>
+</head>
+
+<body class="scene0">
+
+<!-- Σκηνές -->
+<div id="scene0" class="scene active">
+  <img src="https://th.bing.com/th/id/R.9d1a8eaf1df1fba32f7e746b16f6a398?rik=Vw06Zfp9CY1w7Q&riu=http%3a%2f%2fclipart-library.com%2fimg1%2f1133606.png&ehk=zf3bTJG12oSNFoFQctXqo0YxRJf17V9udNcnMqs3q64%3d&risl=1&pid=ImgRaw&r=0" class="logo">
+  <h1>Αγαπητέ Άι Βασίλη</h1>
+  <p>Για φέτος τα Χριστούγεννα θα ήθελα πολύ ένα <span class="glitter">Nintendo Switch Lite!</span></p>
+</div>
+
+<div id="scene1" class="scene">
+  <h1>Τι είναι το Switch Lite</h1>
+  <img src="c:\Users\konst\Downloads\Nintendo-Switch-Lite-Turquoise-removebg-preview.png" class="switch" alt="Switch Lite">
+  <p>Είναι μια φορητή κονσόλα για να παίζω τα αγαπημένα μου παιχνίδια παντού!</p>
+</div>
+
+<div id="scene2" class="scene">
+  <h1>Γιατί το θέλω</h1>
+  <p>Μου αρέσει να παίζω παιχνίδια όπως <span class="glitter">Animal Crossing</span> και <span class="glitter">Mario</span>, και θα το χρησιμοποιώ κάθε μέρα!</p>
+ <img src="https://animalcrossing.nintendo.com/assets/img/news/news-logo.png"logo">
+ <img src=""logo">
+</div>
+
+<div id="scene3" class="scene">
+  <h1>Πώς θα το χρησιμοποιώ</h1>
+  <p>Θα παίζω στο σπίτι, στο δρόμο και με τους φίλους μου για να περνάω δημιουργικό χρόνο.</p>
+</div>
+
+<div id="scene4" class="scene">
+  <h1>Δημιουργικότητα και Φαντασία</h1>
+  <p>Θα δημιουργώ νέους <span class="glitter">κόσμους</span> και θα ταξιδεύω με την <span class="glitter">Φαντασία</span> μου!</p>
+</div>
+
+<div id="scene5" class="scene">
+  <h1>Πού να το βρείς</h1>
+  <p>Μπορείς να το βρείς σε καλή τιμή σε:</p>
+  <img src="https://asset.brandfetch.io/idQxXNbl4Z/idqVdsLYmE.jpeg" class="logo">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" class="logo">
+  <img src="https://miro.medium.com/v2/resize:fit:1200/1*p_lw_jL3xh7RJVJvyYZBzw.jpeg" class="logo">
+   <img src="https://career.unipi.gr/wp-content/uploads/2022/06/vendora-logo-huge-on-blue-scaled.jpg" class="logo">
+</div>
+
+<div id="scene6" class="scene">
+  <h1>Γιατί το αξίζω;</h1>
+  <p><span class="glitter">1.</span> Έβγαλα καλούς βαθμούς<br>
+     <span class="glitter">2.</span> Βραβεύτηκα με αριστείο<br>
+     <span class="glitter">3.</span> Είχα καλή συμπεριφορά</p>
+     <img src="https://tse3.mm.bing.net/th/id/OIP.iZs9abG8V5zXeYQaBUtsygHaE8?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" class="logo">
+      <img src="https://rosepng.com/wp-content/uploads/2023/09/sharia_books_and_stationary_isolated_on_white_background_70fb7274-0881-4c37-9078-8f2de29dc945-photoroom-png-photoroom.png" class="logo">
+</div>
+
+<div id="scene7" class="scene">
+  <h1>Ευχαριστώ Άι Βασίλη!</h1>
+  <p>Ελπίζω να μου φέρεις το δώρο μου και να έχουμε <span class="glitter">χαρούμενα Χριστούγεννα!</span></p>
+</div>
+
+<!-- Κουμπιά -->
+<div class="buttons">
+  <button id="prev">Πίσω</button>
+  <button id="next">Επόμενο</button>
+</div>
+
+<script>
+// Σκηνές
+const totalScenes = 8;
+let currentScene = 0;
+
+function showScene(index) {
+  for (let i = 0; i < totalScenes; i++) {
+    document.getElementById(`scene${i}`).classList.remove('active');
+  }
+  document.getElementById(`scene${index}`).classList.add('active');
+  document.body.className = `scene${index}`;
+  currentScene = index;
+  document.getElementById('prev').disabled = currentScene === 0;
+  document.getElementById('next').disabled = currentScene === totalScenes - 1;
+}
+
+document.getElementById('prev').addEventListener('click', () => {
+  if (currentScene > 0) showScene(currentScene - 1);
+});
+
+document.getElementById('next').addEventListener('click', () => {
+  if (currentScene < totalScenes - 1) showScene(currentScene + 1);
+});
+
+// Χιονονιφάδες
+function createSnowflake() {
+  const snowflake = document.createElement('div');
+  snowflake.className = 'snowflake';
+  snowflake.textContent = '❄';
+  snowflake.style.left = Math.random() * window.innerWidth + 'px';
+  snowflake.style.animationDuration = (3 + Math.random() * 5) + 's';
+  snowflake.style.fontSize = (10 + Math.random() * 25) + 'px';
+  document.body.appendChild(snowflake);
+  setTimeout(() => { snowflake.remove(); }, 8000);
+}
+
+setInterval(createSnowflake, 200);
+</script>
+</body>
+</html>
